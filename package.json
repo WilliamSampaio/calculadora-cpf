@@ -1,14 +1,14 @@
 {
   "name": "calculadora-cpf",
   "version": "1.0.0",
-  "description": "Projeto didático: descubra CPFs válidos a partir de dígitos conhecidos e aprenda o algoritmo dos dígitos verificadores.",
+  "description": "Descubra CPFs válidos a partir de dígitos conhecidos e entenda o cálculo dos dígitos verificadores.",
   "license": "MIT",
   "private": true,
   "scripts": {
     "test": "node --test",
     "start": "npx --yes serve ."
   },
-  "keywords": ["cpf", "validacao", "digito-verificador", "javascript", "didatico"],
+  "keywords": ["cpf", "validacao", "digito-verificador", "calculadora"],
   "engines": {
     "node": ">=20"
   }

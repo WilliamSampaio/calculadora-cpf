@@ -1,12 +1,8 @@
 # Calculadora de CPF
 
-> Projeto didático: descubra todos os CPFs válidos a partir dos dígitos que você conhece e aprenda, na prática, como funciona o cálculo dos dígitos verificadores.
+> Descubra todos os CPFs válidos a partir dos dígitos que você conhece e entenda, na prática, como funciona o cálculo dos dígitos verificadores.
 
 [![Deploy no GitHub Pages](https://github.com/WilliamSampaio/calculadora-cpf/actions/workflows/deploy.yml/badge.svg)](https://github.com/WilliamSampaio/calculadora-cpf/actions/workflows/deploy.yml)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![Sem dependências](https://img.shields.io/badge/depend%C3%AAncias-zero-0f766e)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 
 **[Abrir a calculadora »](https://williamsampaio.github.io/calculadora-cpf/)**
@@ -21,26 +17,19 @@
 - [Como usar](#como-usar)
 - [Como funciona o CPF](#como-funciona-o-cpf)
 - [Como funciona a busca](#como-funciona-a-busca)
-- [Estrutura do projeto](#estrutura-do-projeto)
-- [Design system](#design-system)
-- [Rodando localmente](#rodando-localmente)
-- [Deploy](#deploy)
 - [Desafios para praticar](#desafios-para-praticar)
+- [Rodando localmente](#rodando-localmente)
 - [Contribuindo](#contribuindo)
 - [Licença](#licença)
 - [Aviso](#aviso)
 
 ## O que você vai aprender
 
-- O **algoritmo de validação do CPF** (módulo 11) passo a passo.
-- **Força bruta** e como o número de combinações cresce (10ⁿ).
-- Separar **regras de negócio** (funções puras) da **interface** (DOM).
-- **Testes automatizados** com o test runner nativo do Node.js, sem instalar nada.
-- **CSS moderno**: design tokens com variáveis CSS, abordagem *mobile first*, *container queries* e tema escuro automático.
-- **Acessibilidade**: rótulos para leitores de tela, foco visível e navegação por teclado.
-- **CI/CD**: testes e publicação automática no GitHub Pages com GitHub Actions.
-
-Tudo em HTML, CSS e JavaScript puros: nenhum framework, nenhuma biblioteca, nenhuma etapa de build.
+- Como o CPF é formado: **base** e **dígitos verificadores**.
+- O cálculo dos dígitos verificadores (**módulo 11**), passo a passo.
+- Por que `111.111.111-11` passa na conta, mas é inválido.
+- O que o 9º dígito revela sobre a **região fiscal** de emissão.
+- Por que, com poucos dígitos conhecidos, existem milhares de CPFs possíveis.
 
 ## Como usar
 
@@ -52,7 +41,6 @@ Dicas:
 
 - Com os 11 dígitos preenchidos, a calculadora apenas diz se o CPF é válido.
 - Dá para **colar** um CPF inteiro em qualquer campo, com ou sem pontuação. Use `*` para os dígitos que faltam: `03*.7*8.*12-50`.
-- As setas ← → navegam entre os campos e o Backspace num campo vazio volta para o anterior.
 - Clique em **Ver um exemplo** para preencher um caso pronto.
 
 ## Como funciona o CPF
@@ -93,21 +81,40 @@ pesos:   11  10   9   8   7   6   5   4   3   2
 
 Resultado: **529.982.247-25** é válido.
 
-### A regra extra
+### A regra dos dígitos repetidos
 
-CPFs com todos os dígitos iguais (`000.000.000-00`, `111.111.111-11` etc.) passam no cálculo, mas são considerados inválidos. O código os rejeita com a expressão regular `/^(\d)\1{10}$/`.
+CPFs com todos os dígitos iguais (`000.000.000-00`, `111.111.111-11` etc.) passam no cálculo, mas são considerados inválidos e nunca são emitidos.
+
+### A região fiscal
+
+O 9º dígito (o último da base) indica a região fiscal onde o CPF foi emitido:
+
+| 9º dígito | Estados |
+|:---:|---|
+| 1 | DF, GO, MS, MT e TO |
+| 2 | AC, AM, AP, PA, RO e RR |
+| 3 | CE, MA e PI |
+| 4 | AL, PB, PE e RN |
+| 5 | BA e SE |
+| 6 | MG |
+| 7 | ES e RJ |
+| 8 | SP |
+| 9 | PR e SC |
+| 0 | RS |
+
+No exemplo acima, o 9º dígito de 529.982.247-25 é **7**: seria um CPF emitido no Espírito Santo ou no Rio de Janeiro.
 
 Veja a implementação comentada em [`js/cpf.js`](js/cpf.js).
 
 ## Como funciona a busca
 
-A função `encontrarCpfsValidos('03*7*8*1250')` recebe um padrão com `*` nos dígitos desconhecidos e:
+Quando alguns dígitos são desconhecidos, a calculadora:
 
-1. Testa todas as combinações possíveis **apenas para os dígitos desconhecidos da base**.
-2. Para cada base completa, **calcula** os DVs (em vez de testar as 100 combinações possíveis de DV).
-3. Guarda o CPF se os DVs calculados batem com os informados.
+1. Testa todas as combinações possíveis para os dígitos desconhecidos da **base**.
+2. Para cada base completa, **calcula** os dois DVs.
+3. Guarda o CPF se os DVs calculados batem com os que você informou (ou se eles também eram desconhecidos).
 
-Cada dígito desconhecido na base multiplica o trabalho por 10:
+Cada dígito desconhecido na base multiplica as possibilidades por 10:
 
 | Dígitos desconhecidos na base | Combinações testadas |
 |:---:|---:|
@@ -116,64 +123,19 @@ Cada dígito desconhecido na base multiplica o trabalho por 10:
 | 5 | 100.000 |
 | 6 | 1.000.000 |
 
-Por isso a calculadora exige pelo menos 5 dígitos informados: no pior caso, 6 desconhecidos na base, cerca de 1 milhão de combinações, o que leva menos de meio segundo.
+Com os dois DVs conhecidos, em média só 1 a cada 100 combinações forma um CPF válido. É por isso que, no exemplo da calculadora, 3 dígitos desconhecidos (1.000 combinações) resultam em apenas 18 CPFs.
 
-## Estrutura do projeto
+## Desafios para praticar
 
-```
-calculadora-cpf/
-├── index.html               # Estrutura da página (HTML semântico e acessível)
-├── css/
-│   ├── tokens.css           # Design tokens: cores, espaços, tipografia, tema escuro
-│   └── style.css            # Componentes e layout (mobile first)
-├── js/
-│   ├── cpf.js               # Regras do CPF: funções puras, sem DOM
-│   └── app.js               # Interface: eventos, campos, resultados
-├── tests/
-│   └── cpf.test.js          # Testes das regras (node:test)
-├── docs/
-│   └── preview.png          # Imagem usada neste README
-├── .github/workflows/
-│   └── deploy.yml           # Testa e publica no GitHub Pages
-├── LICENSE                  # Licença MIT
-├── .editorconfig            # Padrão de formatação entre editores
-└── package.json             # Scripts: npm test / npm start
-```
-
-A divisão entre `cpf.js` e `app.js` é proposital: as regras não sabem que existe uma página, então podem ser testadas no Node.js e reaproveitadas em qualquer outro projeto.
-
-## Design system
-
-O visual é construído sobre **design tokens**, variáveis CSS definidas em [`css/tokens.css`](css/tokens.css):
-
-| Categoria | Exemplos |
-|---|---|
-| Cores | `--color-primary`, `--color-accent`, `--color-success`, `--color-surface` |
-| Espaçamento | `--space-1` (4px) até `--space-7` (48px) |
-| Tipografia | `--font-sans`, `--font-mono`, `--text-sm` … `--text-display` |
-| Formas | `--radius-sm`, `--radius-full`, `--shadow-md` |
-
-Os componentes em [`css/style.css`](css/style.css) usam apenas tokens, nunca valores soltos. Para criar um novo tema basta trocar os valores dos tokens.
-
-Outras decisões:
-
-- **Mobile first**: os estilos padrão são para celular; telas maiores ganham ajustes com `min-width`.
-- **Container queries**: os 11 campos do CPF se reorganizam conforme a largura do próprio formulário, e não da tela.
-- **Tema escuro automático** via `prefers-color-scheme`.
-- **Movimento reduzido** respeitado via `prefers-reduced-motion`.
-- **Fontes do sistema**: carregamento instantâneo, sem requisições externas.
+1. **Gerador de CPF**: gere uma base aleatória de 9 dígitos e calcule os DVs para obter um CPF válido.
+2. **Região fiscal**: mostre, ao lado de cada resultado, os estados de emissão segundo o 9º dígito.
+3. **Quantos CPFs existem?** Calcule quantos CPFs válidos são possíveis no total. Dica: cada base tem exatamente um par de DVs.
+4. **Erros de digitação**: troque dois dígitos vizinhos de um CPF válido e verifique se a validação detecta o erro. Ela sempre detecta?
+5. **Validador de CNPJ**: o CNPJ também usa módulo 11, mas com 14 dígitos e outros pesos. Implemente a validação.
 
 ## Rodando localmente
 
 Não há nada para instalar: basta abrir o `index.html` no navegador.
-
-Se preferir um servidor local:
-
-```bash
-npm start                    # usa o pacote "serve" via npx
-# ou
-python3 -m http.server 8000  # e acesse http://localhost:8000
-```
 
 Para rodar os testes (requer [Node.js](https://nodejs.org/) 20 ou superior):
 
@@ -181,26 +143,11 @@ Para rodar os testes (requer [Node.js](https://nodejs.org/) 20 ou superior):
 npm test
 ```
 
-## Deploy
-
-Todo push na branch `master` dispara o workflow [`deploy.yml`](.github/workflows/deploy.yml), que roda os testes e, se passarem, publica o site no **GitHub Pages**.
-
-Para ativar em um fork: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-
-## Desafios para praticar
-
-Quer treinar? Faça um fork e tente:
-
-1. **Gerador de CPF**: um botão que gera um CPF válido aleatório usando `calcularDigitosVerificadores`.
-2. **Validador de CNPJ**: o algoritmo é parecido, mas com 14 dígitos e outros pesos.
-3. **Estado de origem**: o 9º dígito do CPF indica a região fiscal de emissão. Mostre o estado de cada resultado.
-4. **Web Worker**: mova a busca para um *Web Worker* para a página nunca travar, mesmo no pior caso.
-5. **Exportar CSV**: adicione um botão para baixar os resultados como arquivo.
-6. **Mais testes**: escreva um teste que gere 1.000 CPFs aleatórios e confirme que todos são válidos.
+O site é publicado automaticamente no GitHub Pages a cada push na branch `master`.
 
 ## Contribuindo
 
-Contribuições são bem-vindas, principalmente melhorias didáticas: explicações mais claras, comentários no código e novos testes.
+Contribuições são bem-vindas, principalmente explicações mais claras sobre o CPF e novos testes.
 
 1. Faça um fork do projeto.
 2. Crie uma branch: `git checkout -b feature/minha-melhoria`.

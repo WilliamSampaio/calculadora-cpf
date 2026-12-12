@@ -5,7 +5,7 @@
  *  Organização:
  *    1. Base (reset leve e elementos HTML)
  *    2. Layout (container, cabeçalho, rodapé)
- *    3. Componentes (card, botão, badge, alerta, switch...)
+ *    3. Componentes (card, botão, alerta, switch...)
  *    4. Campo de CPF (os 11 dígitos)
  *    5. Lista de resultados
  *    6. Seção explicativa
@@ -328,19 +328,6 @@ code {
     .actions .btn--ghost {
         margin-left: auto;
     }
-}
-
-/* ---------- Badge ---------- */
-.badge {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius-full);
-    font-size: var(--text-xs);
-    font-weight: var(--weight-medium);
-    background: var(--color-primary-soft);
-    color: var(--color-primary);
 }
 
 /* ---------- Alerta ---------- */
