@@ -1,10 +1,705 @@
-body {
-    height: 100vh;
-    background: rgb(2, 0, 36);
-    background: linear-gradient(45deg, rgba(2, 0, 36, 1) 0%, rgba(27, 130, 110, 1) 50%, rgba(140, 223, 255, 1) 100%);
-    background-attachment: fixed;
+/*
+ * ============================================================
+ *  ESTILOS DA APLICAÇÃO
+ * ============================================================
+ *  Organização:
+ *    1. Base (reset leve e elementos HTML)
+ *    2. Layout (container, cabeçalho, rodapé)
+ *    3. Componentes (card, botão, badge, alerta, switch...)
+ *    4. Campo de CPF (os 11 dígitos)
+ *    5. Lista de resultados
+ *    6. Seção explicativa
+ *
+ *  Abordagem MOBILE FIRST: os estilos padrão são para telas
+ *  pequenas; telas maiores ganham ajustes via @media/@container
+ *  com min-width.
+ *
+ *  Todos os valores vêm dos tokens definidos em tokens.css.
+ * ============================================================
+ */
+
+/* ============================================================
+   1. BASE
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
-.dig {
-    width: 64px;
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--color-text);
+    background:
+        radial-gradient(60rem 30rem at 50% -10rem, var(--color-primary-soft), transparent 70%),
+        var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    line-height: var(--leading-tight);
+}
+
+p {
+    margin: 0;
+}
+
+a {
+    color: var(--color-primary);
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    color: var(--color-primary-hover);
+}
+
+code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-muted);
+}
+
+:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Texto disponível apenas para leitores de tela */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ============================================================
+   2. LAYOUT
+   ============================================================ */
+
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--space-4);
+}
+
+.app-header {
+    padding-block: var(--space-4);
+}
+
+.app-header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: var(--weight-bold);
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.brand:hover {
+    color: var(--color-text);
+}
+
+.brand__logo {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.icon-link {
+    display: grid;
+    place-items: center;
+    width: var(--tap-target);
+    height: var(--tap-target);
+    border-radius: var(--radius-full);
+    color: var(--color-text-muted);
+    transition: background-color var(--duration-fast), color var(--duration-fast);
+}
+
+.icon-link:hover {
+    color: var(--color-text);
+    background: var(--color-surface-muted);
+}
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-block: var(--space-4) var(--space-7);
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+}
+
+.hero__title {
+    font-size: var(--text-display);
+    letter-spacing: -0.02em;
+}
+
+.hero__lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    max-width: 40rem;
+}
+
+.app-footer {
+    padding-block: var(--space-5);
+    border-top: var(--border-width) solid var(--color-border);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
+.app-footer .container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+    .container {
+        padding-inline: var(--space-5);
+    }
+
+    .hero {
+        padding-block: var(--space-6) var(--space-4);
+    }
+}
+
+/* ============================================================
+   3. COMPONENTES
+   ============================================================ */
+
+/* ---------- Card ---------- */
+.card {
+    padding: var(--space-5) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 40rem) {
+    .card {
+        padding: var(--space-6);
+    }
+}
+
+.card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.card__title {
+    font-size: var(--text-xl);
+}
+
+/* ---------- Pilha vertical (espaçamento uniforme entre filhos) ---------- */
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+/* ---------- Botão ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--tap-target);
+    padding: var(--space-2) var(--space-5);
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-full);
+    font: inherit;
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+    transition:
+        background-color var(--duration-fast),
+        border-color var(--duration-fast),
+        color var(--duration-fast),
+        transform var(--duration-fast) var(--ease-out);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.btn--primary {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.btn--primary:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+}
+
+.btn--secondary {
+    background: var(--color-surface);
+    border-color: var(--color-border-strong);
+    color: var(--color-text);
+}
+
+.btn--secondary:hover {
+    background: var(--color-surface-muted);
+}
+
+.btn--ghost {
+    background: transparent;
+    color: var(--color-primary);
+}
+
+.btn--ghost:hover {
+    background: var(--color-primary-soft);
+}
+
+.btn--sm {
+    min-height: 2.25rem;
+    padding: var(--space-1) var(--space-4);
+    font-size: var(--text-sm);
+}
+
+/* Grupo de ações: botões empilhados no celular, lado a lado no desktop */
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+@media (min-width: 30rem) {
+    .actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .actions .btn--ghost {
+        margin-left: auto;
+    }
+}
+
+/* ---------- Badge ---------- */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+}
+
+/* ---------- Alerta ---------- */
+.alert {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+    border-left: 4px solid currentColor;
+    border-radius: var(--radius-md);
+    animation: alert-in var(--duration-base) var(--ease-out);
+}
+
+.alert__text {
+    flex: 1;
+    padding-block: var(--space-1);
+    color: var(--color-text);
+}
+
+.alert__close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: inherit;
+    font-size: var(--text-xl);
+    line-height: 1;
+    cursor: pointer;
+}
+
+.alert__close:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.alert--success { color: var(--color-success); background: var(--color-success-soft); }
+.alert--danger  { color: var(--color-danger);  background: var(--color-danger-soft); }
+.alert--info    { color: var(--color-info);    background: var(--color-info-soft); }
+
+@keyframes alert-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+/* ---------- Switch (checkbox estilizado) ---------- */
+.switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--tap-target);
+    cursor: pointer;
+    user-select: none;
+}
+
+.switch__input {
+    appearance: none;
+    flex: none;
+    position: relative;
+    width: 2.75rem;
+    height: 1.5rem;
+    margin: 0;
+    border-radius: var(--radius-full);
+    background: var(--color-border-strong);
+    cursor: pointer;
+    transition: background-color var(--duration-base);
+}
+
+.switch__input::after {
+    content: "";
+    position: absolute;
+    top: 0.1875rem;
+    left: 0.1875rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--duration-base) var(--ease-out);
+}
+
+.switch__input:checked {
+    background: var(--color-primary);
+}
+
+.switch__input:checked::after {
+    transform: translateX(1.25rem);
+}
+
+/* ============================================================
+   4. CAMPO DE CPF (11 dígitos)
+   ============================================================
+   No celular: a base (9 dígitos) ocupa a largura toda e os
+   dígitos verificadores ficam logo abaixo.
+   Com espaço suficiente: tudo em uma linha, como 000.000.000-00.
+
+   Usamos "container queries" (@container): o layout reage à
+   largura do próprio campo, e não da tela inteira.
+   ============================================================ */
+
+.cpf-field {
+    container-type: inline-size;
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.cpf-field__legend {
+    padding: 0;
+    margin-bottom: var(--space-1);
+    font-weight: var(--weight-medium);
+}
+
+.cpf-field__hint {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
+.cpf-digits {
+    /* Largura de cada caixinha: cabe 9 por linha no celular, máx. 3rem */
+    --digit-width: clamp(1.5rem, (100cqi - 4rem) / 9, 3rem);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.cpf-part {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.cpf-part__boxes {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.cpf-part__label {
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.cpf-part--dv .cpf-part__label {
+    color: var(--color-accent);
+}
+
+.cpf-sep {
+    width: 0.75rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: var(--text-xl);
+    color: var(--color-text-muted);
+}
+
+/* O hífen antes dos DVs só aparece quando tudo cabe em uma linha */
+.cpf-part--dv .cpf-sep {
+    display: none;
+}
+
+.digit {
+    width: var(--digit-width);
+    height: 3.25rem;
+    padding: 0;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: clamp(1.125rem, 0.9rem + 1vw, 1.5rem);
+    font-weight: var(--weight-bold);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    caret-color: var(--color-primary);
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+}
+
+/* "?" indica um dígito desconhecido */
+.digit::placeholder {
+    color: var(--color-border-strong);
+    font-weight: var(--weight-regular);
+}
+
+.digit:hover {
+    border-color: var(--color-border-strong);
+}
+
+.digit:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: var(--focus-ring);
+}
+
+/* Dígito preenchido */
+.digit:not(:placeholder-shown) {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+}
+
+/* Dígitos verificadores ganham a cor de destaque */
+.digit--dv {
+    border-style: dashed;
+}
+
+.digit--dv:not(:placeholder-shown) {
+    border-color: var(--color-accent);
+    border-style: solid;
+    background: var(--color-accent-soft);
+}
+
+@container (min-width: 39rem) {
+    .cpf-digits {
+        --digit-width: 3rem;
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: center;
+        gap: var(--space-1);
+    }
+
+    .cpf-part--dv .cpf-sep {
+        display: block;
+    }
+
+    /* Mantém o rótulo "DV" alinhado sob as caixinhas, não sob o hífen */
+    .cpf-part--dv .cpf-part__label {
+        padding-left: calc(0.75rem + var(--space-1));
+    }
+}
+
+/* ============================================================
+   5. LISTA DE RESULTADOS
+   ============================================================ */
+
+.result-meta {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
+.cpf-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: var(--space-2);
+    max-height: min(60vh, 30rem);
+    margin: 0;
+    padding: var(--space-1);
+    overflow-y: auto;
+    list-style: none;
+    counter-reset: cpf;
+    overscroll-behavior: contain;
+}
+
+.cpf-list li {
+    counter-increment: cpf;
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-muted);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.cpf-list li::before {
+    content: counter(cpf);
+    min-width: 2ch;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+}
+
+.empty-state {
+    padding: var(--space-5);
+    border: var(--border-width) dashed var(--color-border-strong);
+    border-radius: var(--radius-md);
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+/* ============================================================
+   6. SEÇÃO EXPLICATIVA ("Como funciona?")
+   ============================================================ */
+
+.explainer summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
+    cursor: pointer;
+    list-style: none;
+}
+
+.explainer summary::-webkit-details-marker {
+    display: none;
+}
+
+.explainer summary::after {
+    content: "+";
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-full);
+    background: var(--color-surface-muted);
+    font-weight: var(--weight-regular);
+    transition: transform var(--duration-base) var(--ease-out);
+}
+
+.explainer[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.explainer__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+    color: var(--color-text-muted);
+}
+
+.explainer__body h3 {
+    font-size: var(--text-base);
+    color: var(--color-text);
+}
+
+.explainer__body ol {
+    margin: 0;
+    padding-left: var(--space-5);
+}
+
+.explainer__body li + li {
+    margin-top: var(--space-2);
+}
+
+.calc {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.7;
 }

@@ -1,100 +1,165 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Calculadora De CPF</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
-    <link href="css/style.css" rel="stylesheet">
+    <title>Calculadora de CPF</title>
+    <meta name="description"
+        content="Projeto didático: descubra todos os CPFs válidos a partir dos dígitos que você conhece e aprenda como funciona o cálculo dos dígitos verificadores.">
+    <meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1114" media="(prefers-color-scheme: dark)">
+    <meta property="og:title" content="Calculadora de CPF">
+    <meta property="og:description"
+        content="Descubra CPFs válidos a partir de dígitos conhecidos e aprenda o algoritmo dos dígitos verificadores.">
+    <meta property="og:type" content="website">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <div class="container">
-        <div class="row">
-            <div class="col">
-                <div class="card text-center mt-3">
-                    <div class="card-header">
-                        Calculadora de CPF
-                    </div>
-                    <div class="card-body">
-                        <div id="return"></div>
-                        <p class="card-text">Descubra todas as combinações possiveis de CPF válidos com os numeros
-                            informados (minimo 5 digitos).<br><a class="btn btn-link" id="exemplo">EXEMPLO</a></p>
-                        <form id="digitos">
-                            <div class="row justify-content-md-center mb-3">
-                                <div class="col-auto"><input class="form-control form-control-lg dig" type="text"
-                                        maxlength="1" name="d1" id="d1"></div>
-                                <div class="col-auto"><input class="form-control form-control-lg dig" type="text"
-                                        maxlength="1" name="d2" id="d2"></div>
-                                <div class="col-auto"><input class="form-control form-control-lg dig" type="text"
-                                        maxlength="1" name="d3" id="d3"></div>
-                                <div class="col-auto"><input class="form-control form-control-lg dig" type="text"
-                                        maxlength="1" name="d4" id="d4"></div>
-                                <div class="col-auto"><input class="form-control form-control-lg dig" type="text"
-                                        maxlength="1" name="d5" id="d5"></div>
-                                <div class="col-auto"><input class="form-control form-control-lg dig" type="text"
-                                        maxlength="1" name="d6" id="d6"></div>
-                                <div class="col-auto"><input class="form-control form-control-lg dig" type="text"
-                                        maxlength="1" name="d7" id="d7"></div>
-                                <div class="col-auto"><input class="form-control form-control-lg dig" type="text"
-                                        maxlength="1" name="d8" id="d8"></div>
-                                <div class="col-auto"><input class="form-control form-control-lg dig" type="text"
-                                        maxlength="1" name="d9" id="d9"></div>
-                                <div class="col-auto"></div>
-                                <div class="col-auto"><input class="form-control form-control-lg dig" type="text"
-                                        maxlength="1" name="dv1" id="dv1"></div>
-                                <div class="col-auto"><input class="form-control form-control-lg dig" type="text"
-                                        maxlength="1" name="dv2" id="dv2"></div>
+    <header class="app-header">
+        <div class="container">
+            <a class="brand" href="./">
+                <span class="brand__logo" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg>
+                </span>
+                Calculadora de CPF
+            </a>
+            <a class="icon-link" href="https://github.com/WilliamSampaio/calculadora-cpf"
+                aria-label="Ver o código-fonte no GitHub">
+                <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="main container">
+        <section class="hero">
+            <span class="badge">Projeto didático</span>
+            <h1 class="hero__title">Descubra CPFs válidos a partir dos dígitos que você conhece</h1>
+            <p class="hero__lead">Preencha os dígitos conhecidos e deixe em branco os que faltam. A calculadora testa
+                todas as combinações e lista as que passam na validação dos dígitos verificadores.</p>
+        </section>
+
+        <section class="card" aria-labelledby="titulo-calculadora">
+            <h2 id="titulo-calculadora" class="sr-only">Calculadora</h2>
+
+            <form id="form-cpf" novalidate>
+                <fieldset class="cpf-field">
+                    <legend class="cpf-field__legend">Dígitos do CPF</legend>
+                    <p class="cpf-field__hint" id="dica-digitos">
+                        Informe pelo menos 5 dígitos. Os campos com <strong>?</strong> são tratados como desconhecidos.
+                        Você também pode colar um CPF inteiro (use <code>*</code> para os dígitos que faltam).
+                    </p>
+
+                    <div class="cpf-digits">
+                        <div class="cpf-part cpf-part--base">
+                            <div class="cpf-part__boxes">
+                                <input class="digit" type="text" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Dígito 1" aria-describedby="dica-digitos">
+                                <input class="digit" type="text" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Dígito 2">
+                                <input class="digit" type="text" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Dígito 3">
+                                <span class="cpf-sep" aria-hidden="true">.</span>
+                                <input class="digit" type="text" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Dígito 4">
+                                <input class="digit" type="text" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Dígito 5">
+                                <input class="digit" type="text" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Dígito 6">
+                                <span class="cpf-sep" aria-hidden="true">.</span>
+                                <input class="digit" type="text" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Dígito 7">
+                                <input class="digit" type="text" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Dígito 8">
+                                <input class="digit" type="text" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Dígito 9">
                             </div>
-                            <div class="row justify-content-md-center mb-3">
-                                <div class="col-auto">
-                                    <div class="card">
-                                        <div class="card-body">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" value="S"
-                                                    id="pontuacao">
-                                                <label class="form-check-label" for="pontuacao">Retornar CPF(s) com
-                                                    pontuação.</label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                            <span class="cpf-part__label">Base</span>
+                        </div>
+
+                        <div class="cpf-part cpf-part--dv">
+                            <div class="cpf-part__boxes">
+                                <span class="cpf-sep" aria-hidden="true">-</span>
+                                <input class="digit digit--dv" type="text" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="1º dígito verificador">
+                                <input class="digit digit--dv" type="text" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="2º dígito verificador">
                             </div>
-                            <div id="botoes" class="row justify-content-md-center mb-3">
-                                <div class="col-auto">
-                                    <button id="btnCalcular" type="submit"
-                                        class="btn btn-primary btn-lg">Calcular</button>
-                                </div>
-                                <div class="col-auto">
-                                    <button id="btnReset" class="btn btn-warning btn-lg">Limpar</button>
-                                </div>
-                            </div>
-                        </form>
-                        <div id="result" class="row justify-content-md-center mb-3" style="display: none;">
-                            <hr>
-                            <h3>Resultados:</h3>
-                            <div class="col-12">
-                                <p id="total" class="breadcrumb-item active"></p>
-                            </div>
-                            <div class="col-6">
-                                <ol id="cpfs" class="list-group list-group-numbered">
-                                </ol>
-                            </div>
+                            <span class="cpf-part__label">DV</span>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
+                </fieldset>
 
-    <script src="js/jquery.min.js"></script>
-    <script src="js/jquery.mask.min.js"></script>
-    <script src="js/calculo-cpf.js" type="text/javascript"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8"
-        crossorigin="anonymous"></script>
+                <div class="stack">
+                    <label class="switch">
+                        <input class="switch__input" type="checkbox" id="pontuacao" checked>
+                        <span>Mostrar com pontuação (000.000.000-00)</span>
+                    </label>
+
+                    <div class="actions">
+                        <button id="btn-calcular" type="submit" class="btn btn--primary">Calcular</button>
+                        <button id="btn-limpar" type="button" class="btn btn--secondary">Limpar</button>
+                        <button id="btn-exemplo" type="button" class="btn btn--ghost">Ver um exemplo</button>
+                    </div>
+                </div>
+            </form>
+
+            <div id="mensagens" aria-live="polite"></div>
+        </section>
+
+        <section id="resultado" class="card" aria-labelledby="titulo-resultado" hidden>
+            <div class="card__header">
+                <h2 id="titulo-resultado" class="card__title">Resultados</h2>
+                <button id="btn-copiar" type="button" class="btn btn--secondary btn--sm">Copiar lista</button>
+            </div>
+            <p id="resultado-resumo" class="result-meta"></p>
+            <ol id="lista-cpfs" class="cpf-list"></ol>
+            <p id="resultado-vazio" class="empty-state" hidden>Nenhum CPF válido corresponde aos dígitos informados.</p>
+        </section>
+
+        <details class="card explainer">
+            <summary>Como funciona a validação do CPF?</summary>
+            <div class="explainer__body">
+                <p>O CPF tem 11 dígitos: os 9 primeiros formam a <strong>base</strong> e os 2 últimos são os
+                    <strong>dígitos verificadores (DV)</strong>, calculados a partir da base. Por isso nem toda
+                    sequência de 11 números é um CPF válido.</p>
+
+                <h3>Calculando o 1º DV</h3>
+                <ol>
+                    <li>Multiplique os 9 dígitos da base pelos pesos 10, 9, 8 … 2 e some os resultados.</li>
+                    <li>Calcule o resto da divisão da soma por 11.</li>
+                    <li>Se o resto for 0 ou 1, o DV é <strong>0</strong>. Caso contrário, o DV é <strong>11 −
+                            resto</strong>.</li>
+                </ol>
+
+                <h3>Calculando o 2º DV</h3>
+                <p>Mesmo processo, agora com os 10 primeiros dígitos (a base + o 1º DV) e pesos de 11 a 2.</p>
+
+                <h3>Exemplo com 529.982.247-25</h3>
+                <pre class="calc">1º DV: 5×10 + 2×9 + 9×8 + 9×7 + 8×6 + 2×5 + 2×4 + 4×3 + 7×2 = 295
+       295 % 11 = 9  →  11 − 9 = 2
+
+2º DV: 5×11 + 2×10 + 9×9 + 9×8 + 8×7 + 2×6 + 2×5 + 4×4 + 7×3 + 2×2 = 347
+       347 % 11 = 6  →  11 − 6 = 5</pre>
+
+                <h3>E a busca?</h3>
+                <p>A calculadora testa cada combinação possível para os dígitos desconhecidos da base (com 3 dígitos
+                    desconhecidos são 10³ = 1.000 combinações) e calcula os DVs de cada uma. Se os DVs batem com os
+                    que você informou, o CPF entra na lista. Cada dígito a menos multiplica o trabalho por 10, por
+                    isso exigimos pelo menos 5 dígitos.</p>
+            </div>
+        </details>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container">
+            <p>Os CPFs listados são apenas <strong>matematicamente válidos</strong>: isso não significa que existam ou
+                pertençam a alguém. Use apenas para estudo e testes.</p>
+            <p>Código aberto no <a href="https://github.com/WilliamSampaio/calculadora-cpf">GitHub</a>.</p>
+        </div>
+    </footer>
+
+    <script src="js/cpf.js"></script>
+    <script src="js/app.js"></script>
 </body>
 
 </html>
