@@ -1,0 +1,60 @@
+# Testa e publica o site no GitHub Pages a cada push na branch master.
+#
+# Pré-requisito (uma única vez): em Settings → Pages → Build and deployment,
+# escolha "Source: GitHub Actions".
+
+name: Deploy no GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch: # permite rodar manualmente pela aba Actions
+
+# Permissões mínimas necessárias para publicar no Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Evita dois deploys simultâneos; o mais recente vence
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm test
+
+  deploy:
+    name: Publicar
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      # Copia apenas os arquivos do site (sem testes, README, etc.)
+      - name: Montar o site
+        run: |
+          mkdir _site
+          cp -r index.html css js _site/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
