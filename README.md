@@ -1,11 +1,13 @@
 # Calculadora de CPF
 
-> Descubra todos os CPFs válidos a partir dos dígitos que você conhece e entenda, na prática, como funciona o cálculo dos dígitos verificadores.
+> Aprenda como funcionam os dígitos verificadores do CPF. Informe pelo menos cinco dígitos e veja quais combinações passam no cálculo. O resultado não confirma existência, titularidade ou situação cadastral.
 
 [![Deploy no GitHub Pages](https://github.com/WilliamSampaio/calculadora-cpf/actions/workflows/deploy.yml/badge.svg)](https://github.com/WilliamSampaio/calculadora-cpf/actions/workflows/deploy.yml)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 
 **[Abrir a calculadora »](https://williamsampaio.github.io/calculadora-cpf/)**
+
+**Experimente sem usar dados pessoais.** Clique em **Ver um exemplo** e depois em **Calcular**. Das 1.000 combinações testadas, 18 passam na validação.
 
 ![Prévia da calculadora mostrando os 18 CPFs válidos do exemplo](docs/preview.png)
 
@@ -19,6 +21,7 @@
 - [Como funciona a busca](#como-funciona-a-busca)
 - [Desafios para praticar](#desafios-para-praticar)
 - [Rodando localmente](#rodando-localmente)
+- [Ajuda](#ajuda)
 - [Contribuindo](#contribuindo)
 - [Licença](#licença)
 - [Aviso](#aviso)
@@ -42,6 +45,10 @@ Dicas:
 - Com os 11 dígitos preenchidos, a calculadora apenas diz se o CPF é válido.
 - Dá para **colar** um CPF inteiro em qualquer campo, com ou sem pontuação. Use `*` para os dígitos que faltam: `03*.7*8.*12-50`.
 - Clique em **Ver um exemplo** para preencher um caso pronto.
+- Use **Mostrar com pontuação** para alternar o formato sem refazer a busca.
+- Depois de calcular, clique em **Copiar lista** para copiar os resultados.
+
+Guia da [versão 1.0.0](https://github.com/WilliamSampaio/calculadora-cpf/releases/tag/v1.0.0) · [Histórico de versões](https://github.com/WilliamSampaio/calculadora-cpf/releases)
 
 ## Como funciona o CPF
 
@@ -144,6 +151,12 @@ npm test
 ```
 
 O site é publicado automaticamente no GitHub Pages a cada push na branch `master`.
+
+## Ajuda
+
+Para dúvidas ou erros, [abra uma issue](https://github.com/WilliamSampaio/calculadora-cpf/issues/new). Informe o navegador, os passos para reproduzir, o resultado esperado e o observado. Use o exemplo da calculadora e remova dados pessoais das capturas.
+
+Para falhas de segurança, [envie um relato privado](https://github.com/WilliamSampaio/calculadora-cpf/security/advisories/new).
 
 ## Contribuindo
 
