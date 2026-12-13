@@ -324,10 +324,6 @@ code {
         flex-wrap: wrap;
         align-items: center;
     }
-
-    .actions .btn--ghost {
-        margin-left: auto;
-    }
 }
 
 /* ---------- Alerta ---------- */

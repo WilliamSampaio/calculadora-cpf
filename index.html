@@ -6,12 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Calculadora de CPF</title>
     <meta name="description"
-        content="Descubra todos os CPFs válidos a partir dos dígitos que você conhece e entenda como funciona o cálculo dos dígitos verificadores.">
+        content="Teste os dígitos verificadores do CPF com um exemplo e aprenda como funciona o cálculo pelo módulo 11.">
     <meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0b1114" media="(prefers-color-scheme: dark)">
     <meta property="og:title" content="Calculadora de CPF">
     <meta property="og:description"
-        content="Descubra CPFs válidos a partir de dígitos conhecidos e aprenda o algoritmo dos dígitos verificadores.">
+        content="Teste os dígitos verificadores do CPF com um exemplo e aprenda como funciona o cálculo pelo módulo 11.">
     <meta property="og:type" content="website">
     <link rel="icon"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -43,20 +43,23 @@
 
     <main class="main container">
         <section class="hero">
-            <h1 class="hero__title">Descubra CPFs válidos a partir dos dígitos que você conhece</h1>
-            <p class="hero__lead">Preencha os dígitos conhecidos e deixe em branco os que faltam. A calculadora testa
-                todas as combinações e lista as que passam na validação dos dígitos verificadores.</p>
+            <h1 class="hero__title">Teste os dígitos verificadores do CPF</h1>
+            <p class="hero__lead">Informe pelo menos cinco dígitos ou use o exemplo. A validação matemática não confirma
+                a existência do CPF nem sua situação cadastral.</p>
         </section>
 
         <section class="card" aria-labelledby="titulo-calculadora">
             <h2 id="titulo-calculadora" class="sr-only">Calculadora</h2>
 
             <form id="form-cpf" novalidate>
-                <fieldset class="cpf-field">
-                    <legend class="cpf-field__legend">Dígitos do CPF</legend>
+                <div class="card__header">
+                    <span id="titulo-digitos" class="cpf-field__legend">Dígitos do CPF</span>
+                    <button id="btn-exemplo" type="button" class="btn btn--ghost btn--sm">Ver um exemplo</button>
+                </div>
+                <fieldset class="cpf-field" aria-labelledby="titulo-digitos">
                     <p class="cpf-field__hint" id="dica-digitos">
-                        Informe pelo menos 5 dígitos. Os campos com <strong>?</strong> são tratados como desconhecidos.
-                        Você também pode colar um CPF inteiro (use <code>*</code> para os dígitos que faltam).
+                        Deixe em branco os dígitos desconhecidos (<strong>?</strong>).
+                        Ao colar um CPF, use <code>*</code> para os dígitos que faltam.
                     </p>
 
                     <div class="cpf-digits">
@@ -97,7 +100,6 @@
                     <div class="actions">
                         <button id="btn-calcular" type="submit" class="btn btn--primary">Calcular</button>
                         <button id="btn-limpar" type="button" class="btn btn--secondary">Limpar</button>
-                        <button id="btn-exemplo" type="button" class="btn btn--ghost">Ver um exemplo</button>
                     </div>
                 </div>
             </form>
@@ -153,7 +155,11 @@
         <div class="container">
             <p>Os CPFs listados são apenas <strong>matematicamente válidos</strong>: isso não significa que existam ou
                 pertençam a alguém. Use apenas para estudo e testes.</p>
-            <p>Código aberto no <a href="https://github.com/WilliamSampaio/calculadora-cpf">GitHub</a>.</p>
+            <nav aria-label="Links do projeto">
+                <a href="https://github.com/WilliamSampaio/calculadora-cpf">Código no GitHub</a> ·
+                <a href="https://github.com/WilliamSampaio/calculadora-cpf#como-usar">Como usar</a> ·
+                <a href="https://github.com/WilliamSampaio/calculadora-cpf/blob/master/LICENSE">Licença MIT</a>
+            </nav>
         </div>
     </footer>
 
